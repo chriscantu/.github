@@ -1,0 +1,15 @@
+{
+  "name": "repo-standards",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "sync": "bun src/sync.ts",
+    "drift": "bun src/drift.ts",
+    "check-ac": "bun src/check-ac.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
