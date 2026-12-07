@@ -63,7 +63,7 @@ jobs:
           prompt: |
             Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }} against the repo's coding standards.
 
-            1. Read STANDARDS.md at the repo root. It defines the six checks below.
+            1. Read STANDARDS.md at the repo root. It defines the eight checks below.
             2. Read the PR with `gh pr view ${{ github.event.pull_request.number }} --json title,body` and `gh pr diff ${{ github.event.pull_request.number }}`.
             3. Collect acceptance criteria from the PR body (under an "Acceptance criteria" heading, any case) and from every linked issue (`Closes`, `Fixes`, `Resolves`, or `Re` followed by `#N` or `owner/repo#N`); read issues with `gh issue view`.
             4. Review only the lines this PR changes. Read surrounding files when you need them to judge architecture or duplication.
@@ -80,6 +80,8 @@ jobs:
             ### 4. DRY
             ### 5. Follows the existing architecture
             ### 6. SOLID
+            ### 7. No silent failures
+            ### 8. Test coverage
 
-            Under sections 2–6, write each finding as `path:line` — the problem — a suggested fix.
+            Under sections 2–8, write each finding as `path:line` — the problem — a suggested fix.
             If a section has no findings, write "No findings." Report only problems you can point to in the diff; never invent a finding to fill a section.

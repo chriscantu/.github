@@ -15,17 +15,28 @@ describe("shared files", () => {
     expect(template).toMatch(/^## Test Plan$/m);
   });
 
-  test("R3: STANDARDS.md has all six rule headings", async () => {
+  test("R3: STANDARDS.md has all eight rule headings in order", async () => {
     const standards = await read("sync/STANDARDS.md");
-    for (const heading of [
-      "Acceptance criteria",
-      "Deterministic",
-      "Self-documenting",
-      "DRY",
-      "Follows the existing architecture",
-      "SOLID",
-    ]) {
-      expect(standards).toMatch(new RegExp(`^## \\d\\. ${heading}$`, "m"));
-    }
+    CHECKS.forEach((heading, i) => {
+      expect(standards).toMatch(new RegExp(`^## ${i + 1}\\. ${heading}$`, "m"));
+    });
+  });
+
+  test("R5: review prompt asks for the same eight sections", async () => {
+    const workflow = await read(".github/workflows/standards-review.yml");
+    CHECKS.forEach((heading, i) => {
+      expect(workflow).toMatch(new RegExp(`^\\s*### ${i + 1}\\. ${heading}$`, "m"));
+    });
   });
 });
+
+const CHECKS = [
+  "Acceptance criteria",
+  "Deterministic",
+  "Self-documenting",
+  "DRY",
+  "Follows the existing architecture",
+  "SOLID",
+  "No silent failures",
+  "Test coverage",
+];
