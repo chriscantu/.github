@@ -1,0 +1,25 @@
+{
+  "owner": "chriscantu",
+  "repos": [
+    "job-seeker",
+    "leadership-toolkit",
+    "eisenhower-mac",
+    "speed-reader",
+    "claude-eisenhower",
+    "claude-safari-extension",
+    "speedreader-chrome"
+  ],
+  "labels": [
+    { "name": "bug", "color": "d73a4a", "description": "Existing behavior is wrong" },
+    { "name": "story", "color": "0e8a16", "description": "New capability, refactor, docs, or chore" }
+  ],
+  "remove": [
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/ISSUE_TEMPLATE/feature_request.md",
+    ".github/ISSUE_TEMPLATE/task.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/workflows/claude-review.yml",
+    ".github/workflows/claude-code-review.yml"
+  ],
+  "tokenSecret": "CLAUDE_CODE_OAUTH_TOKEN"
+}
