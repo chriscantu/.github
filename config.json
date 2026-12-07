@@ -18,7 +18,6 @@
     ".github/ISSUE_TEMPLATE/feature_request.md",
     ".github/ISSUE_TEMPLATE/task.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
-    ".github/workflows/claude-review.yml",
     ".github/workflows/claude-code-review.yml"
   ],
   "tokenSecret": "CLAUDE_CODE_OAUTH_TOKEN"
