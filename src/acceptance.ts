@@ -12,8 +12,11 @@ export type AcceptanceInput = {
 
 export type AcceptanceResult = { ok: boolean; reason: string };
 
-const HEADING = /^#{1,6}\s*acceptance criteria\s*$/i;
+// The section starts at a Markdown heading or at a line holding only the label
+// (plain, bold, or with a colon), since PR bodies often use bold labels.
+const HEADING = /^(?:#{1,6}\s*)?(?:\*\*)?acceptance criteria:?(?:\*\*)?:?$/i;
 const ANY_HEADING = /^#{1,6}\s/;
+const BOLD_LABEL_LINE = /^\*\*[^*]+\*\*:?$/;
 const FILLED_BULLET = /^\s*[-*]\s+(\[[ xX]\]\s+)?\S/;
 const LINK = /(?:^|[^\w])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|re)\s*:?\s+([\w.-]+\/[\w.-]+)?#(\d+)/gi;
 const DEPENDABOT = "dependabot[bot]";
@@ -29,7 +32,7 @@ export function hasAcceptanceCriteria(markdown: string): boolean {
       inSection = true;
       continue;
     }
-    if (ANY_HEADING.test(line)) {
+    if (ANY_HEADING.test(line) || BOLD_LABEL_LINE.test(line.trim())) {
       inSection = false;
       continue;
     }
@@ -61,6 +64,6 @@ export async function checkAcceptance(input: AcceptanceInput): Promise<Acceptanc
   return {
     ok: false,
     reason:
-      "No acceptance criteria found. Add at least one bullet under an 'Acceptance criteria' heading in the PR body, or link an issue that has one (Closes #N / Re owner/repo#N).",
+      "No acceptance criteria found. Add at least one bullet under an 'Acceptance criteria' heading or label line (for example '## Acceptance criteria' or '**ACCEPTANCE CRITERIA**') in the PR body, or link an issue that has one (Closes #N / Re owner/repo#N).",
   };
 }

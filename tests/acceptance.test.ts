@@ -21,6 +21,20 @@ describe("R6 acceptance criteria detection", () => {
     expect(hasAcceptanceCriteria("### acceptance Criteria\n- [ ] Report lists drift\n")).toBe(true);
   });
 
+  test("R6: a plain, bold, or colon label line counts like a heading", () => {
+    for (const label of ["ACCEPTANCE CRITERIA", "**ACCEPTANCE CRITERIA**", "**Acceptance criteria:**", "Acceptance criteria:"]) {
+      expect(hasAcceptanceCriteria(`**AS A** maintainer\n\n${label}\n\n- Only the name changes\n`)).toBe(true);
+    }
+  });
+
+  test("R6: a sentence that mentions acceptance criteria is not a label", () => {
+    expect(hasAcceptanceCriteria("This meets the acceptance criteria below\n- something\n")).toBe(false);
+  });
+
+  test("R6: a bold label line ends the section, so its bullets do not count", () => {
+    expect(hasAcceptanceCriteria("ACCEPTANCE CRITERIA\n\n**Test Plan**\n- [ ] run it\n")).toBe(false);
+  });
+
   test("R6: bullet inside an HTML comment does not count", () => {
     expect(hasAcceptanceCriteria("## Acceptance criteria\n<!--\n- example\n-->\n")).toBe(false);
   });
