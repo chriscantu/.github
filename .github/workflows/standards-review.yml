@@ -5,6 +5,12 @@ name: Standards review
 
 on:
   workflow_call:
+    inputs:
+      # Which ref of chriscantu/.github supplies the scripts. Stubs leave it at
+      # main; set it to a branch to test workflow changes before they merge.
+      standards-ref:
+        type: string
+        default: main
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN:
         required: false
@@ -17,11 +23,10 @@ jobs:
       issues: read
       pull-requests: read
     steps:
-      # Stubs call this workflow @main, so the script comes from main too.
       - uses: actions/checkout@v4
         with:
           repository: chriscantu/.github
-          ref: main
+          ref: ${{ inputs.standards-ref }}
           path: .standards
       - uses: oven-sh/setup-bun@v2
       - run: bun .standards/src/check-ac.ts
@@ -59,7 +64,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          claude_args: '--allowedTools "Read,Glob,Grep,Write,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh issue view:*),Bash(gh pr comment:*)"'
+          claude_args: '--allowedTools "Read,Glob,Grep,Write,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh issue view:*)"'
           prompt: |
             Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }} against the repo's coding standards.
 
@@ -68,7 +73,14 @@ jobs:
             3. Collect acceptance criteria from the PR body (under an "Acceptance criteria" heading, any case) and from every linked issue (`Closes`, `Fixes`, `Resolves`, or `Re` followed by `#N` or `owner/repo#N`); read issues with `gh issue view`.
             4. Review only the lines this PR changes. Read surrounding files when you need them to judge architecture or duplication.
 
-            Write the review to review.md, then post it with `gh pr comment ${{ github.event.pull_request.number }} --body-file review.md`. Post exactly one comment and no others. Use exactly this structure:
+            Write the review to review.md in the current directory. Do not post it; a later step posts it as the PR's single review comment.
+
+            If every acceptance criterion is Met and sections 2–8 have no findings, review.md must contain exactly these two lines and nothing else:
+
+            ## Standards review
+            All 8 checks passed. Acceptance criteria: <met> of <total> met.
+
+            Otherwise use exactly this structure:
 
             ## Standards review
 
@@ -85,3 +97,16 @@ jobs:
 
             Under sections 2–8, write each finding as `path:line` — the problem — a suggested fix.
             If a section has no findings, write "No findings." Report only problems you can point to in the diff; never invent a finding to fill a section.
+      - if: steps.token.outputs.present == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: chriscantu/.github
+          ref: ${{ inputs.standards-ref }}
+          path: .standards
+      - if: steps.token.outputs.present == 'true'
+        uses: oven-sh/setup-bun@v2
+      - if: steps.token.outputs.present == 'true'
+        run: bun .standards/src/post-review.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}

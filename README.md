@@ -16,7 +16,7 @@ Everything under `sync/` is copied to the same path in each repo:
 The two PR checks live in `.github/workflows/standards-review.yml`:
 
 - **acceptance-criteria** fails the PR when neither the PR body nor a linked issue lists acceptance criteria. It is plain code, so it always gives the same answer.
-- **review** has Claude post one comment that reviews the PR against `STANDARDS.md`. It never fails the PR.
+- **review** has Claude review the PR against `STANDARDS.md`. A script posts the result as one comment and updates that same comment on every later push. A PR with no findings gets a one-line comment. It never fails the PR.
 
 `config.json` lists the repos, the labels every repo gets, and old files the sync deletes.
 
