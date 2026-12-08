@@ -70,7 +70,7 @@ jobs:
 
             1. Read STANDARDS.md at the repo root. It defines the eight checks below.
             2. Read the PR with `gh pr view ${{ github.event.pull_request.number }} --json title,body` and `gh pr diff ${{ github.event.pull_request.number }}`.
-            3. Collect acceptance criteria from the PR body (under an "Acceptance criteria" heading, any case) and from every linked issue (`Closes`, `Fixes`, `Resolves`, or `Re` followed by `#N` or `owner/repo#N`); read issues with `gh issue view`.
+            3. Collect acceptance criteria from the PR body (under an "Acceptance criteria" heading or label line, any case) and from every linked issue (`Closes`, `Fixes`, `Resolves`, or `Re` followed by `#N` or `owner/repo#N`); read issues with `gh issue view`.
             4. Review only the lines this PR changes. Read surrounding files when you need them to judge architecture or duplication.
 
             Write the review to review.md in the current directory. Do not post it; a later step posts it as the PR's single review comment.
