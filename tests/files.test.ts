@@ -28,6 +28,13 @@ describe("shared files", () => {
       expect(workflow).toMatch(new RegExp(`^\\s*### ${i + 1}\\. ${heading}$`, "m"));
     });
   });
+
+  test("R5: Claude writes the review but a script posts it, with a one-line form for clean PRs", async () => {
+    const workflow = await read(".github/workflows/standards-review.yml");
+    expect(workflow).not.toContain("gh pr comment");
+    expect(workflow).toContain("run: bun .standards/src/post-review.ts");
+    expect(workflow).toMatch(new RegExp(`^\\s*All ${CHECKS.length} checks passed\\.`, "m"));
+  });
 });
 
 const CHECKS = [
