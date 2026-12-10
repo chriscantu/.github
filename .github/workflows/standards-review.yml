@@ -34,8 +34,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
   review:
-    # Body edits only re-run the criteria gate. Dependabot can't read secrets, so it is skipped.
-    if: github.event.action != 'edited' && github.event.pull_request.user.login != 'dependabot[bot]'
+    # A body edit can add or change acceptance criteria, so it re-runs the review and
+    # refreshes the comment. Title-only edits change nothing the review reads, so they skip.
+    # Dependabot can't read secrets, so it is skipped.
+    if: (github.event.action != 'edited' || github.event.changes.body) && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     concurrency:
       group: standards-review-${{ github.repository }}-${{ github.event.pull_request.number }}
