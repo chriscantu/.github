@@ -35,6 +35,11 @@ describe("shared files", () => {
     expect(workflow).toContain("run: bun .standards/src/post-review.ts");
     expect(workflow).toMatch(new RegExp(`^\\s*All ${CHECKS.length} checks passed\\.`, "m"));
   });
+  test("R5: a PR body edit re-runs the review, a title-only edit does not", async () => {
+    const workflow = await read(".github/workflows/standards-review.yml");
+    const reviewIf = workflow.match(/^  review:\n(?:\s*#.*\n)*\s*if: (.+)$/m)?.[1] ?? "";
+    expect(reviewIf).toContain("github.event.action != 'edited' || github.event.changes.body");
+  });
 });
 
 const CHECKS = [
